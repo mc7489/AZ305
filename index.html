@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZ-305 Exam Cram</title>
+<style>
+:root{--bg:#060d1a;--surf:#0b1829;--surf2:#0f2040;--panel:#112245;--border:#1a3a6b;--acc:#00c8ff;--acc2:#0077ff;--acc3:#7b2fff;--gold:#ffd700;--green:#00e676;--red:#ff3d57;--txt:#e0f0ff;--dim:#7a9cc4;--bright:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:system-ui,sans-serif;min-height:100vh}
+#app{max-width:960px;margin:0 auto;padding:16px}
+.hdr{text-align:center;padding:24px 0 16px}
+.hdr-badge{display:inline-block;background:linear-gradient(135deg,var(--acc2),var(--acc3));color:#fff;font-size:11px;letter-spacing:3px;padding:5px 16px;margin-bottom:10px}
+.hdr h1{font-size:clamp(26px,6vw,48px);font-weight:800;color:var(--bright);letter-spacing:2px}
+.hdr h1 span{color:var(--acc)}
+.hdr-sub{font-size:11px;color:var(--dim);letter-spacing:4px;margin-top:6px}
+.stats{display:flex;justify-content:center;gap:28px;margin-top:16px;flex-wrap:wrap}
+.sv{font-size:30px;font-weight:800;color:var(--acc);display:block;line-height:1}
+.sl{font-size:10px;color:var(--dim);letter-spacing:2px}
+.modes{display:flex;justify-content:center;margin:20px auto 14px;border:1px solid var(--border);width:fit-content}
+.mbtn{background:var(--surf);border:none;color:var(--dim);font-size:14px;font-weight:700;letter-spacing:1px;padding:10px 26px;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.mbtn.active{background:linear-gradient(135deg,var(--acc2),var(--acc3));color:#fff}
+.dtabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap;justify-content:center}
+.dtab{background:var(--surf);border:1px solid var(--border);color:var(--dim);font-size:11px;font-weight:600;padding:6px 14px;cursor:pointer;transition:all .2s;text-transform:uppercase}
+.dtab:hover,.dtab.active{background:var(--acc2);border-color:var(--acc);color:#fff}
+.prog-lbl{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-bottom:5px}
+.prog-bg{background:var(--surf);border:1px solid var(--border);height:5px;margin-bottom:18px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .4s}
+.cw{perspective:1100px;height:300px;max-width:780px;margin:0 auto 20px}
+.card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--border);background:var(--surf);padding:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px;overflow:hidden}
+.face.back{transform:rotateY(180deg);background:var(--panel)}
+.ftag{font-size:10px;letter-spacing:3px;color:var(--acc);background:rgba(0,200,255,.08);border:1px solid rgba(0,200,255,.2);padding:3px 12px}
+.fq{font-size:clamp(15px,2.8vw,21px);font-weight:700;color:var(--bright);line-height:1.4;max-width:660px}
+.fhint{font-size:11px;color:var(--dim);letter-spacing:2px}
+.fa{font-size:clamp(13px,2.2vw,16px);color:var(--txt);line-height:1.6;max-width:660px}
+.fa strong{color:var(--green);font-weight:700}
+.btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn{font-size:13px;font-weight:700;letter-spacing:1px;padding:10px 22px;border:1px solid var(--border);background:var(--surf);color:var(--txt);cursor:pointer;transition:all .2s;text-transform:uppercase}
+.btn:hover{background:var(--surf2);border-color:var(--acc);color:var(--acc)}
+.btn.g{background:rgba(0,230,118,.12);border-color:var(--green);color:var(--green)}
+.btn.r{background:rgba(255,61,87,.12);border-color:var(--red);color:var(--red)}
+.btn.p{background:linear-gradient(135deg,var(--acc2),var(--acc3));border-color:transparent;color:#fff}
+.kb{text-align:center;font-size:10px;color:var(--dim);letter-spacing:2px;margin-bottom:14px}
+.kb span{border:1px solid var(--border);padding:2px 6px;color:var(--txt);font-size:11px}
+.sbar{background:var(--surf);border:1px solid var(--border);padding:18px 22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;max-width:780px;margin:0 auto 18px}
+.snum{font-size:40px;font-weight:800;color:var(--gold);line-height:1}
+.slbl{font-size:10px;color:var(--dim);letter-spacing:1px}
+.mbars{flex:1;min-width:180px}
+.mrow{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.mlbl{font-size:10px;color:var(--dim);width:60px;flex-shrink:0}
+.mbg{flex:1;height:7px;background:var(--surf2);border:1px solid var(--border)}
+.mf{height:100%;transition:width .4s}
+.mf.c{background:var(--green)}
+.mf.w{background:var(--red)}
+.mn{font-size:11px;color:var(--txt);width:22px;text-align:right;flex-shrink:0}
+.qcard{background:var(--surf);border:1px solid var(--border);padding:24px;max-width:780px;margin:0 auto 18px;position:relative;overflow:hidden}
+.qcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--acc2),var(--acc3))}
+.qdomain{font-size:10px;color:var(--acc);letter-spacing:2px;margin-bottom:8px;text-transform:uppercase}
+.qtext{font-size:clamp(15px,2.8vw,20px);font-weight:700;color:var(--bright);line-height:1.4;margin-bottom:18px}
+.qopts{display:flex;flex-direction:column;gap:9px}
+.qopt{background:var(--surf2);border:1px solid var(--border);color:var(--txt);font-size:13px;padding:12px 16px;cursor:pointer;text-align:left;transition:all .2s;display:flex;align-items:flex-start;gap:10px;line-height:1.4;width:100%}
+.qopt:hover:not([disabled]){border-color:var(--acc2);background:rgba(0,119,255,.1);color:var(--bright)}
+.qopt.ok{background:rgba(0,230,118,.12);border-color:var(--green);color:var(--green)}
+.qopt.no{background:rgba(255,61,87,.12);border-color:var(--red);color:var(--red)}
+.qopt:disabled{cursor:default}
+.olt{font-size:14px;font-weight:800;color:var(--acc);min-width:18px;flex-shrink:0}
+.qexp{margin-top:12px;padding:12px;background:rgba(0,200,255,.05);border-left:3px solid var(--acc);font-size:13px;line-height:1.6;color:var(--dim);display:none}
+.qexp strong{color:var(--acc)}
+.guide{max-width:780px;margin:0 auto}
+.gsec{background:var(--surf);border:1px solid var(--border);margin-bottom:12px}
+.ghdr{padding:14px 18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--surf2);font-size:15px;font-weight:700;color:var(--bright);letter-spacing:1px;user-select:none}
+.ghdr:hover{background:rgba(0,119,255,.15)}
+.gpct{font-size:11px;color:var(--acc)}
+.gchev{color:var(--dim);transition:transform .3s;display:inline-block}
+.ghdr.open .gchev{transform:rotate(180deg)}
+.gbody{display:none;padding:16px 18px}
+.gbody.open{display:block}
+.gitem{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(26,58,107,.4);font-size:13px;line-height:1.5}
+.gitem:last-child{border-bottom:none}
+.gdot{color:var(--acc);flex-shrink:0}
+.gkey{color:var(--gold);font-weight:700;margin-right:4px}
+.notif{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--acc);color:var(--bright);font-size:13px;padding:10px 22px;letter-spacing:1px;transition:opacity .3s;pointer-events:none;z-index:999}
+.notif.hide{opacity:0}
+@media(max-width:560px){.cw{height:360px}.stats{gap:14px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hdr">
+    <div class="hdr-badge">MICROSOFT CERTIFICATION</div>
+    <h1>AZ-<span>305</span> EXAM CRAM</h1>
+    <div class="hdr-sub">DESIGNING AZURE INFRASTRUCTURE SOLUTIONS</div>
+    <div class="stats">
+      <div><span class="sv">125</span><span class="sl">QUESTIONS</span></div>
+      <div><span class="sv">5</span><span class="sl">DOMAINS</span></div>
+      <div><span class="sv" id="sMastered">0</span><span class="sl">MASTERED</span></div>
+      <div><span class="sv" id="sScore">—</span><span class="sl">QUIZ SCORE</span></div>
+    </div>
+  </div>
+
+  <div class="modes">
+    <button class="mbtn active" id="mFlash" onclick="setMode('flash')">FLASHCARDS</button>
+    <button class="mbtn" id="mQuiz" onclick="setMode('quiz')">QUIZ MODE</button>
+    <button class="mbtn" id="mGuide" onclick="setMode('guide')">STUDY GUIDE</button>
+  </div>
+
+  <div class="dtabs" id="dtabs"></div>
+
+  <div id="pFlash">
+    <div class="prog-lbl"><span id="cardCtr">Card 1 of 125</span><span id="mastLbl">Mastered: 0</span></div>
+    <div class="prog-bg"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    <div class="kb"><span>SPACE</span> flip &nbsp; <span>&#8594;</span> next &nbsp; <span>&#8592;</span> prev &nbsp; <span>M</span> mastered</div>
+    <div class="cw">
+      <div class="card" id="mainCard" onclick="flipCard()">
+        <div class="face front">
+          <div class="ftag" id="fTagF">DOMAIN</div>
+          <div class="fq" id="fQ">Loading...</div>
+          <div class="fhint">[ CLICK TO REVEAL ANSWER ]</div>
+        </div>
+        <div class="face back">
+          <div class="ftag" id="fTagB">ANSWER</div>
+          <div class="fa" id="fA">Answer</div>
+        </div>
+      </div>
+    </div>
+    <div class="btns">
+      <button class="btn" onclick="prevCard()">&#9664; PREV</button>
+      <button class="btn g" onclick="markMastered()">&#10003; MASTERED</button>
+      <button class="btn r" onclick="markReview()">&#9873; REVIEW</button>
+      <button class="btn" onclick="nextCard()">NEXT &#9654;</button>
+    </div>
+    <div class="btns" style="margin-top:10px">
+      <button class="btn" onclick="shuffleCards()">SHUFFLE</button>
+      <button class="btn" onclick="showReviewOnly()">UNMASTERED ONLY</button>
+      <button class="btn" onclick="showAll()">RESET ALL</button>
+    </div>
+  </div>
+
+  <div id="pQuiz" style="display:none">
+    <div class="sbar">
+      <div><div class="snum" id="qScoreNum">0/0</div><div class="slbl">SCORE</div></div>
+      <div class="mbars">
+        <div class="mrow"><div class="mlbl">CORRECT</div><div class="mbg"><div class="mf c" id="barC" style="width:0%"></div></div><div class="mn" id="nC">0</div></div>
+        <div class="mrow"><div class="mlbl">WRONG</div><div class="mbg"><div class="mf w" id="barW" style="width:0%"></div></div><div class="mn" id="nW">0</div></div>
+      </div>
+      <button class="btn p" onclick="startQuiz()">NEW QUIZ</button>
+    </div>
+    <div id="qArea"></div>
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn p" id="nextQBtn" style="display:none" onclick="nextQuestion()">NEXT QUESTION &#9654;</button>
+    </div>
+  </div>
+
+  <div id="pGuide" style="display:none">
+    <div class="guide" id="guideContainer"></div>
+  </div>
+</div>
+<div class="notif hide" id="notif"></div>
+
+<script>
+var Q=[
+{d:"IDENTITY",q:"What is Azure AD (Entra ID) and its primary role in Azure architecture?",a:"<strong>Azure AD</strong> is Microsoft's cloud-based identity platform providing SSO, MFA, OAuth 2.0, OpenID Connect, and SAML. It authenticates users and apps across Azure, Microsoft 365, and thousands of SaaS apps. It is the foundation of all Azure identity and access.",opts:["Replaces on-prem AD DS for domain-joined VMs","Cloud-based identity management with SSO, MFA, and Conditional Access","Used only for Azure portal login","Manages DNS and DHCP for Azure networks"],ans:1,exp:"Azure AD is the cloud identity backbone. All Azure auth flows through it."},
+{d:"IDENTITY",q:"A company wants partner users to access Azure resources without new accounts. Which Azure AD feature enables this?",a:"<strong>Azure AD B2B</strong> invites external guest users using their existing identities (Microsoft, Google, etc.). <strong>B2C</strong> is for customer-facing identity management. Do not confuse them on the exam.",opts:["Azure AD B2C","Azure AD B2B","Azure AD Connect","Azure AD Domain Services"],ans:1,exp:"B2B = partner/guest access. B2C = customer identity. Both use federation but serve different audiences."},
+{d:"IDENTITY",q:"Which Azure AD feature restricts access based on user location, device compliance, and sign-in risk?",a:"<strong>Conditional Access</strong> is the if-then policy engine: IF signal (location, device, risk) THEN action (allow, block, require MFA). Core Zero Trust enforcement. Requires Azure AD Premium P1.",opts:["Role-Based Access Control","Conditional Access","Privileged Identity Management","Identity Protection"],ans:1,exp:"Conditional Access = policy-based access using signals. Cannot be replaced by RBAC alone."},
+{d:"IDENTITY",q:"A team needs just-in-time privileged access with approval workflows. Which service handles this?",a:"<strong>Azure AD PIM</strong> (Privileged Identity Management) provides just-in-time role activation, time-bound access, approval workflows, and access reviews. Requires Azure AD Premium P2.",opts:["Azure RBAC","Azure Policy","Privileged Identity Management","Conditional Access"],ans:2,exp:"PIM = JIT privileged access. Eliminates standing admin access. Requires P2."},
+{d:"IDENTITY",q:"What principle should guide RBAC role assignments and at what scope?",a:"Apply the <strong>Principle of Least Privilege</strong>: assign only minimum permissions needed at the lowest scope. Scope hierarchy (highest to lowest): Management Group, Subscription, Resource Group, Resource. Permissions inherit downward.",opts:["Assign Owner role for simplicity","Least Privilege at the lowest scope needed","Always assign at Management Group level","Grant Contributor to all developers"],ans:1,exp:"Scope: MG > Sub > RG > Resource. Assign at lowest scope. Permissions always inherit down."},
+{d:"IDENTITY",q:"An org has 5 subscriptions across 3 departments. How to centrally enforce policies across ALL subscriptions?",a:"Use <strong>Management Groups</strong> to organize subscriptions into a hierarchy, then assign <strong>Azure Policy</strong> and RBAC at the management group level. Policies and roles inherit to all child subscriptions automatically.",opts:["Apply policy to each subscription separately","Management Groups with inherited Azure Policy","Use Azure Blueprint only","Create separate tenants per department"],ans:1,exp:"Management Groups = centralized governance. Root MG covers all subscriptions. Policies inherit downward."},
+{d:"IDENTITY",q:"What is the key difference between Azure Policy and Azure RBAC?",a:"<strong>Azure Policy</strong> controls resource properties (what resources look like: SKU, tags, region, naming). <strong>Azure RBAC</strong> controls user actions (what you can do: create, read, delete). Both are needed for comprehensive governance.",opts:["RBAC controls resource properties; Policy controls user actions","Policy controls resource properties; RBAC controls user actions","They are the same","RBAC is for Azure AD only"],ans:1,exp:"Policy = what resources look like. RBAC = what users can do. Complementary, not interchangeable."},
+{d:"IDENTITY",q:"A team needs to deploy compliant environments (ARM + policies + RBAC) repeatedly at subscription level. Best approach?",a:"<strong>Azure Blueprints</strong> packages ARM templates, policy assignments, RBAC assignments, and resource groups into a versioned definition that can be assigned to subscriptions. Supports lock modes: None, Don't Delete, Read Only.",opts:["ARM Templates only","Azure Policy Initiatives","Azure Blueprints","Azure DevOps pipelines"],ans:2,exp:"Blueprints = governance-as-code. One assignment deploys all governance artifacts together with versioning."},
+{d:"IDENTITY",q:"What is a Managed Identity and why should it be used instead of service principals with secrets?",a:"A <strong>Managed Identity</strong> gives an Azure service (VM, App Service, Function) an automatically managed Azure AD identity. Services authenticate to other Azure resources without storing credentials in code. System-assigned or user-assigned.",opts:["A user account for automation","App registration with client secret","Auto-managed identity for services — no credentials in code","Service principal with certificate"],ans:2,exp:"Managed Identity = no secrets in code. Use with Key Vault, Storage, SQL, etc. System-assigned ties to resource lifecycle; user-assigned is reusable."},
+{d:"IDENTITY",q:"What is the difference between Owner, Contributor, and Reader built-in RBAC roles?",a:"<strong>Owner</strong>: full access including assigning roles. <strong>Contributor</strong>: create and manage resources but cannot assign roles. <strong>Reader</strong>: view everything, no changes. Roles inherit to child scopes.",opts:["Owner and Contributor are identical","Owner can assign roles; Contributor manages resources but not RBAC; Reader is view-only","Reader can create resources","Contributor includes role assignment"],ans:1,exp:"Key distinction: Owner = create + manage access. Contributor = create only. Use Contributor for most automation service principals."},
+{d:"IDENTITY",q:"Which service provides centralized security posture management and threat protection across hybrid workloads?",a:"<strong>Microsoft Defender for Cloud</strong> provides CSPM (Cloud Security Posture Management) with Secure Score and recommendations, plus Cloud Workload Protection (CWP) with threat detection for VMs, containers, SQL, and more.",opts:["Microsoft Sentinel","Microsoft Defender for Cloud","Azure Monitor","Azure Activity Log"],ans:1,exp:"Defender for Cloud = security posture (Secure Score) + workload protection. Secure Score = percentage measure of your security health."},
+{d:"IDENTITY",q:"An auditor needs a record of WHO changed Azure resources and WHEN. Which Azure service provides this?",a:"The <strong>Azure Activity Log</strong> records all control-plane operations (create, update, delete) on Azure resources. Shows the caller identity, resource affected, and timestamp. Default retention 90 days; export to Log Analytics for longer retention.",opts:["Azure Monitor Metrics","Azure Diagnostics Logs","Azure Activity Log","Azure Resource Graph"],ans:2,exp:"Activity Log = control-plane audit trail. Diagnostic Logs = data-plane (inside the resource). Different scopes and purposes."},
+{d:"IDENTITY",q:"What is Microsoft Sentinel and how does it differ from Defender for Cloud?",a:"<strong>Microsoft Sentinel</strong> is a cloud-native SIEM + SOAR. It ingests logs from everywhere, detects threats with AI/KQL, and automates responses via Logic Apps playbooks. Defender for Cloud = security posture + workload protection. Sentinel = centralized threat detection and response.",opts:["They are identical services","Sentinel = SIEM/SOAR for threat detection/response; Defender for Cloud = posture + workload protection","Defender replaces Sentinel","Sentinel is only for Azure resources"],ans:1,exp:"Both are used together. Defender for Cloud feeds alerts to Sentinel. Sentinel aggregates from Azure, AWS, on-prem, and SaaS."},
+{d:"IDENTITY",q:"What are the three core principles of Zero Trust security?",a:"<strong>Verify Explicitly</strong>: always authenticate and authorize. <strong>Use Least Privilege</strong>: JIT/JEA access, minimal permissions. <strong>Assume Breach</strong>: segment networks, encrypt everything, monitor all traffic. Replace implicit network trust with identity-based controls.",opts:["Trust internal network, verify external only","Verify Explicitly + Use Least Privilege + Assume Breach","Only applies to external users","Zero Trust means nobody can access anything"],ans:1,exp:"Zero Trust replaces perimeter security. In Azure: Conditional Access (verify), PIM+RBAC (least privilege), NSG+Monitor (assume breach)."},
+{d:"IDENTITY",q:"What is Azure AD Connect and when is it required?",a:"<strong>Azure AD Connect</strong> synchronizes on-premises Active Directory identities to Azure AD. Required for hybrid scenarios where users need SSO across cloud and on-prem resources. Modes: Password Hash Sync (most resilient), Pass-through Authentication, Federation (ADFS).",opts:["Required for all Azure deployments","Syncs on-prem AD to Azure AD for hybrid identity scenarios","Replaces Azure AD completely","Only for Azure Government"],ans:1,exp:"PHS = passwords synced as hashes, works even if on-prem goes down. PTA = passwords stay on-prem. ADFS = custom auth policies, most complex."},
+{d:"DATA STORAGE",q:"A solution needs to store unstructured data (images, videos, backups) cheaply at massive scale. Which service?",a:"<strong>Azure Blob Storage</strong> is optimized for unstructured data at massive scale. Access tiers: Hot (frequent), Cool (30-day min), Cold (90-day min), Archive (rarely accessed — must rehydrate before reading, can take hours).",opts:["Azure Files","Azure Disk Storage","Azure Blob Storage","Azure Table Storage"],ans:2,exp:"Blob = unstructured. Files = SMB shares. Disk = VM disks. Table = NoSQL key-value. Match service to data type."},
+{d:"DATA STORAGE",q:"What is the key difference between Azure Blob Storage access tiers (Hot, Cool, Archive)?",a:"Hot: high storage cost, lowest access cost. Cool: lower storage cost, higher access cost (30-day minimum). Cold: even lower storage (90-day min). Archive: lowest storage cost, hours to rehydrate before reading. Cost increases inversely for storage vs access.",opts:["Hot has the lowest storage cost","Archive data can be read immediately","Hot=frequent, Cool=infrequent, Archive=rarely accessed requiring rehydration","All tiers have the same latency"],ans:2,exp:"Archive must be rehydrated (moved to Hot or Cool) before reading. Plan lifecycle policies to auto-tier data over time."},
+{d:"DATA STORAGE",q:"An application needs an SMB file share mountable simultaneously by Azure VMs and on-premises Windows servers. Which service?",a:"<strong>Azure Files</strong> provides managed SMB and NFS file shares accessible concurrently from Windows, Linux, and macOS. Azure File Sync can cache Azure Files shares on on-premises Windows Servers for local performance.",opts:["Azure Blob Storage","Azure Disk Storage","Azure Files","Azure NetApp Files"],ans:2,exp:"Azure Files = managed SMB/NFS. Azure File Sync = on-prem caching. Don't use Blob for file share scenarios requiring mount points."},
+{d:"DATA STORAGE",q:"A company needs a globally distributed multi-model NoSQL database with guaranteed single-digit millisecond latency. Which service?",a:"<strong>Azure Cosmos DB</strong> is Microsoft's globally distributed, multi-model NoSQL database. Supports SQL, MongoDB, Cassandra, Gremlin (graph), and Table APIs. Offers five consistency levels and 99.999% availability SLA with multi-region writes.",opts:["Azure SQL Database","Azure Database for PostgreSQL","Azure Cosmos DB","Azure Table Storage"],ans:2,exp:"Cosmos DB = global distribution + multiple APIs + tunable consistency. Best for planet-scale low-latency NoSQL workloads."},
+{d:"DATA STORAGE",q:"What are Cosmos DB's five consistency levels from strongest to weakest?",a:"Strong, Bounded Staleness, Session, Consistent Prefix, Eventual. Session (default) guarantees read-your-own-writes within a session. Eventual provides highest throughput but weakest consistency guarantees.",opts:["Strong, Consistent, Weak, None, Eventual","Strong, Bounded Staleness, Session, Consistent Prefix, Eventual","ACID, BASE, CAP, PACELC, Quorum","Strong, Majority, Minority, Single, None"],ans:1,exp:"Memorize this order. Session is the default and most popular in real-world apps. Strong = highest latency. Eventual = highest availability."},
+{d:"DATA STORAGE",q:"An enterprise needs to run SQL Server workloads in Azure with maximum on-premises compatibility. Best option?",a:"<strong>Azure SQL Managed Instance</strong> provides near 100% SQL Server compatibility including SQL Agent, linked servers, CLR, and cross-database queries. It is PaaS with less management overhead than SQL on Azure VMs.",opts:["Azure SQL Database (single)","Azure SQL Managed Instance","SQL Server on Azure VM","Azure Database for MySQL"],ans:1,exp:"SQL MI = max compat in PaaS. SQL DB = limited features. SQL on VM = full control + full management. MI for lift-and-shift scenarios."},
+{d:"DATA STORAGE",q:"What do Azure Storage redundancy options LRS, ZRS, GRS, and GZRS provide?",a:"LRS: 3 copies in one datacenter. ZRS: 3 copies across 3 Availability Zones. GRS: LRS plus 3 copies in a paired region. GZRS: ZRS plus paired region. All provide 11 nines of durability. Higher redundancy equals higher cost.",opts:["They control storage performance tiers","They define data redundancy and durability across datacenters and regions","They control who can access storage","They define network routing for storage"],ans:1,exp:"Choose based on RTO/RPO needs. LRS=cheapest, ZRS=zone-resilient, GRS=geo-redundant, GZRS=best. RA-GRS adds read access to secondary."},
+{d:"DATA STORAGE",q:"What is Azure Data Lake Storage Gen2 and when should it be used?",a:"ADLS Gen2 combines Azure Blob Storage with a hierarchical namespace, enabling directory semantics at petabyte scale. It is Hadoop-compatible and optimized for big data analytics with Spark, Synapse Analytics, and Azure Databricks.",opts:["A separate storage service for databases","Blob Storage with hierarchical namespace for big data analytics","A data warehouse service","Azure Files with NFS support"],ans:1,exp:"ADLS Gen2 = Blob + hierarchical namespace. Used as data lake layer. Enables POSIX ACLs and atomic directory operations."},
+{d:"DATA STORAGE",q:"A team needs to store session state and cache results with sub-millisecond latency. Which Azure service?",a:"<strong>Azure Cache for Redis</strong> provides an in-memory key-value store with sub-millisecond latency. Common patterns: cache-aside, session storage, pub/sub messaging, leaderboards. Based on open-source Redis.",opts:["Azure Cosmos DB","Azure SQL Database","Azure Cache for Redis","Azure Table Storage"],ans:2,exp:"Redis = in-memory cache. Don't use primary database for session or cache — too slow and expensive. Cache-aside is the most common pattern."},
+{d:"DATA STORAGE",q:"What is the difference between Azure SQL Database Serverless and Provisioned compute?",a:"Provisioned: fixed vCores allocated continuously, predictable cost, best for consistent workloads. Serverless: auto-scales compute and auto-pauses during inactivity, pay per second of compute used. Best for intermittent or unpredictable workloads.",opts:["Serverless has no SLA","Serverless auto-scales and auto-pauses; Provisioned has fixed resources","Provisioned is always cheaper","Serverless has no backup support"],ans:1,exp:"Serverless = dev/test or sporadic workloads. Auto-pause saves cost but causes cold-start delay when resuming."},
+{d:"DATA STORAGE",q:"What is the purpose of Azure Storage lifecycle management policies?",a:"Lifecycle management policies automatically transition blobs between access tiers (Hot to Cool to Archive) or delete them based on age or last modification date. This enables automated cost optimization for blob storage accounts.",opts:["Control who can access storage","Automatically tier or delete blobs based on age and access patterns","Replicate data across regions","Encrypt data at rest"],ans:1,exp:"Lifecycle policies = automated cost governance. Example: move to Cool after 30 days, Archive after 90 days, delete after 365 days."},
+{d:"DATA STORAGE",q:"What is Azure SQL Database Hyperscale and when should it be chosen?",a:"Hyperscale handles databases beyond 4TB, up to 100TB. It features rapid snapshot-based backups, fast restores in minutes, read scale-out replicas, and near-instant compute scaling. Best for large OLTP and mixed workloads with unpredictable growth.",opts:["The cheapest SQL option","For databases up to 4TB only","When databases may exceed 4TB and need rapid scale-out","For serverless auto-pause workloads"],ans:2,exp:"Hyperscale removes traditional size limits using a unique page server architecture that separates compute from storage."},
+{d:"DATA STORAGE",q:"What is Cosmos DB's Request Unit (RU) and how is it used?",a:"A Request Unit (RU) is a normalized measure of CPU, IOPS, and memory cost for database operations. 1 RU equals the cost of a 1KB point read. Writes cost more RUs. Provision RU/s for throughput. Monitor 429 (throttle) errors to right-size.",opts:["RU = storage in gigabytes","Normalized compute unit; 1 RU = 1KB point read; provision RU/s for throughput","RU only applies to write operations","RU equals DTU in SQL Database"],ans:1,exp:"Autoscale: scales 10-100% of max RU/s. Serverless: pay per RU consumed. Provisioned: reserve RU/s for predictable throughput."},
+{d:"DATA STORAGE",q:"What is Azure Synapse Analytics and how does it extend Azure SQL Data Warehouse?",a:"Azure Synapse Analytics unifies dedicated SQL pools (data warehouse), serverless SQL (query data lake), Apache Spark pools (big data), and data pipelines in one workspace. It replaced Azure SQL Data Warehouse and added integrated analytics capabilities.",opts:["They are identical services with different names","Synapse is a unified platform combining SQL DW, Spark, pipelines, and serverless SQL","Synapse is only for Spark workloads","SQL DW supports Spark; Synapse does not"],ans:1,exp:"Dedicated SQL Pool = MPP warehouse. Serverless SQL = query data lake without provisioning. Spark Pool = big data processing."},
+{d:"DATA STORAGE",q:"What is immutable blob storage (WORM) and what compliance scenarios require it?",a:"Immutable blob storage enforces Write Once Read Many semantics. Two policy types: time-based retention (prevent modification for a set period) and legal hold (until explicitly removed). Required for SEC 17a-4, FINRA, and CFTC financial compliance regulations.",opts:["Prevents reads of blobs","WORM prevents modification and deletion; required for financial regulatory compliance","Only used for encryption","Automatically deletes data after retention period"],ans:1,exp:"WORM = regulatory compliance for financial, healthcare, and legal data. Version-level immutability allows per-blob policies in Premium tier."},
+{d:"BUSINESS CONTINUITY",q:"What is the critical difference between RTO and RPO in disaster recovery?",a:"RTO (Recovery Time Objective): maximum acceptable downtime — how long it takes to restore service. RPO (Recovery Point Objective): maximum acceptable data loss — how old the recovered data can be. Lower RTO/RPO always means higher cost.",opts:["RTO = data loss; RPO = downtime","RTO = downtime tolerance; RPO = data loss tolerance","Both measure the same thing","RTO is for storage; RPO is for compute"],ans:1,exp:"This is one of the most tested concepts. RTO = time to recover. RPO = point to recover to. Design all DR to meet both."},
+{d:"BUSINESS CONTINUITY",q:"A mission-critical VM needs replication to a secondary Azure region with automatic failover capability. Which service?",a:"Azure Site Recovery (ASR) replicates Azure VMs, Hyper-V/VMware VMs, and physical servers to a secondary region. It provides orchestrated failover, failback, and recovery plans. RPO as low as 30 seconds for Azure-to-Azure replication.",opts:["Azure Backup","Azure Traffic Manager","Azure Site Recovery","Azure Availability Sets"],ans:2,exp:"ASR = VM replication + failover for DR. Azure Backup = point-in-time restore. Different purposes. Use both for comprehensive BC/DR."},
+{d:"BUSINESS CONTINUITY",q:"Which Azure SQL feature provides a stable connection endpoint that survives regional failover?",a:"Auto-failover groups manage replication and failover for groups of databases. They provide a listener endpoint that remains unchanged before and after failover. Applications do not need connection string changes when failover occurs.",opts:["Active Geo-Replication","Auto-failover groups","SQL MI link feature","Elastic Pool"],ans:1,exp:"Auto-failover groups = managed endpoint + automatic failover. Active Geo-Replication = manual failover, up to 4 readable secondaries."},
+{d:"BUSINESS CONTINUITY",q:"What is the difference between Azure Availability Zones and Availability Sets?",a:"Availability Zones: physically separate datacenters within an Azure region with distinct power, cooling, and networking. VMs across 3 zones get 99.99% SLA. Availability Sets: VMs spread across fault and update domains within ONE datacenter for 99.95% SLA.",opts:["Zones are within a datacenter; Sets are across regions","Zones = separate datacenters per region (99.99%); Sets = within one datacenter (99.95%)","They are the same concept","Sets provide higher availability than Zones"],ans:1,exp:"Zones > Sets in protection level. Zones protect against datacenter failure. Sets protect against hardware and update failures within one DC."},
+{d:"BUSINESS CONTINUITY",q:"An app deployed across two Azure regions needs intelligent traffic routing with health-based automatic failover. Which service?",a:"Azure Traffic Manager is a DNS-based global traffic load balancer with routing methods: Priority (active/failover), Weighted, Performance (lowest latency), Geographic, and Multivalue. It detects unhealthy endpoints and routes traffic to healthy ones.",opts:["Azure Load Balancer","Azure Front Door","Azure Traffic Manager","Azure Application Gateway"],ans:2,exp:"Traffic Manager = DNS-based global routing. Front Door = HTTP/S-based global LB with WAF. Both enable multi-region architectures."},
+{d:"BUSINESS CONTINUITY",q:"What is the minimum RPO achievable with Azure Site Recovery for Azure-to-Azure VM replication?",a:"Azure Site Recovery achieves RPO as low as 30 seconds for Azure-to-Azure VM replication through continuous replication. Recovery points are available as crash-consistent (every 5 minutes) and app-consistent (configurable, typically hourly).",opts:["24 hours minimum","RPO of 30 seconds minimum for Azure-to-Azure replication","RPO depends on VM size only","ASR only supports daily recovery points"],ans:1,exp:"ASR: RPO >= 30 sec, RTO typically under 1 hour. Enable multi-VM consistency for related VMs that must fail over together."},
+{d:"BUSINESS CONTINUITY",q:"What is the purpose of Azure Resource Locks and how do they interact with RBAC?",a:"Resource Locks prevent accidental modification or deletion regardless of RBAC permissions. CanNotDelete: prevents deletion, allows modification. ReadOnly: prevents all changes. Even subscription Owners cannot override locks without first removing them.",opts:["Restrict access based on roles","Prevent unauthorized access from external users","Prevent accidental modification/deletion regardless of RBAC; types: ReadOnly and CanNotDelete","Only applicable to subscriptions"],ans:2,exp:"Locks override RBAC. Use CanNotDelete on production resource groups. ReadOnly locks can break services that write to metadata."},
+{d:"BUSINESS CONTINUITY",q:"What are Azure paired regions and why are they important for DR strategy?",a:"Azure paired regions are pre-configured regional pairs such as East US and West US. Benefits: Azure will not update both regions simultaneously, prioritized recovery during disasters, and data residency compliance. GRS storage and ASR replicate to the pair automatically.",opts:["Paired regions are always in different countries","Pre-configured pairs ensuring update separation, recovery priority, and data residency","Required only for ExpressRoute","Pairing cannot be changed"],ans:1,exp:"Paired regions = DR best practice. GRS, ASR, and Business Critical SQL replicate to the pair. Check Azure docs for your region's pair."},
+{d:"BUSINESS CONTINUITY",q:"What Azure Backup feature protects against ransomware deletion of backups?",a:"Soft Delete in Azure Backup retains deleted backup data for 14 additional days after deletion. Even if ransomware or an attacker deletes backups, data can be recovered within this window. Storage costs still apply during the retention period.",opts:["Backup encryption at rest","Soft Delete retains deleted backups 14 extra days for recovery","Automatic cross-region replication","Immutable vault policy"],ans:1,exp:"Soft Delete = ransomware protection for backups. Enable on all Recovery Services Vaults. Combine with immutable vaults for maximum protection."},
+{d:"BUSINESS CONTINUITY",q:"What is Cross-Region Restore in Azure Backup?",a:"Cross-Region Restore (CRR) allows restoring Azure VM backups to the paired secondary region at any time, even without a regional disaster. Requires GRS vault replication. Enables DR testing and compliance for regulated industries.",opts:["CRR is automatic without configuration","Allows VM restore to paired secondary region anytime using GRS-replicated vault","Only works with SQL backups","Requires Azure Site Recovery"],ans:1,exp:"CRR = proactive DR testing without production impact. Requires GRS (not LRS) vault. Complements ASR for comprehensive BC/DR."},
+{d:"INFRASTRUCTURE",q:"What is the difference between Azure Load Balancer and Azure Application Gateway?",a:"Azure Load Balancer operates at Layer 4 (TCP/UDP) and distributes traffic within a region. Azure Application Gateway operates at Layer 7 (HTTP/HTTPS) and supports URL-based routing, SSL termination, WAF, cookie-based session affinity, and autoscaling.",opts:["Both are Layer 7 load balancers","ALB = Layer 4 TCP/UDP; App Gateway = Layer 7 HTTP with WAF and URL routing","App Gateway is always cheaper","ALB supports URL routing"],ans:1,exp:"Layer 4 = transport layer (ALB, TCP/UDP). Layer 7 = application layer (App Gateway, HTTP/S). Choose based on protocol and routing needs."},
+{d:"INFRASTRUCTURE",q:"What Azure networking components are used in a hub-and-spoke topology?",a:"Hub VNet contains shared services: firewall, VPN gateway, ExpressRoute, and Bastion. Spoke VNets contain workloads and connect to the hub via VNet Peering. User Defined Routes force spoke traffic through the hub Azure Firewall for centralized inspection.",opts:["Use a single large VNet for all workloads","Hub VNet with shared services; spoke VNets via peering; UDRs route through Azure Firewall","Use ExpressRoute for each spoke separately","Create a separate Azure tenant per spoke"],ans:1,exp:"Hub-spoke = centralized connectivity and security. Azure Virtual WAN is Microsoft's managed hub-spoke alternative for large deployments."},
+{d:"INFRASTRUCTURE",q:"What is Azure ExpressRoute and when is it preferred over a Site-to-Site VPN?",a:"Azure ExpressRoute provides a private, dedicated connection from on-premises to Azure via a connectivity provider — not over the public internet. Offers up to 100 Gbps, predictable latency, and SLA-backed uptime. Preferred for high-bandwidth or compliance-sensitive workloads.",opts:["ExpressRoute uses public internet but is encrypted","ExpressRoute is a private dedicated connection with predictable performance and high bandwidth","VPN is always preferred for security","ExpressRoute is only for Azure Government"],ans:1,exp:"ExpressRoute = private circuit (no internet). VPN = encrypted over public internet. ExpressRoute = higher cost, better performance and compliance."},
+{d:"INFRASTRUCTURE",q:"A company wants outbound internet traffic from VMs to pass through a managed firewall with FQDN filtering. Which service?",a:"Azure Firewall is a managed, cloud-native network security service with built-in high availability. It supports FQDN filtering, network rules, application rules, threat intelligence, and DNAT. Configure UDRs with 0.0.0.0/0 pointing to the firewall to force all outbound traffic through it.",opts:["Network Security Groups","Azure DDoS Protection","Azure Firewall","Azure Web Application Firewall"],ans:2,exp:"Azure Firewall = managed L3-L7 firewall. NSGs = L4 no FQDN. WAF = HTTP-only for web apps. Firewall for full network inspection."},
+{d:"INFRASTRUCTURE",q:"What is Azure Bastion and why should it be used?",a:"Azure Bastion provides secure RDP/SSH connectivity to Azure VMs directly from the Azure portal over HTTPS port 443. It eliminates the need for public IP addresses on VMs. Deployed in a subnet named AzureBastionSubnet within the hub VNet.",opts:["A VM backup service","Secure RDP/SSH over HTTPS from portal; eliminates public IPs on VMs","A load balancer for admin traffic","A VPN service replacement"],ans:1,exp:"Bastion = secure VM management without jump servers or public IPs. Standard SKU adds native client support and file transfer."},
+{d:"INFRASTRUCTURE",q:"What is Azure Private Endpoint and what security problem does it solve?",a:"Azure Private Endpoint assigns a private IP address from your VNet to an Azure PaaS service such as Storage, SQL, or Key Vault. Traffic flows entirely over the Microsoft backbone with no public internet exposure, eliminating data exfiltration risk.",opts:["Creates a VPN connection to an Azure service","Assigns private IP from VNet to Azure PaaS for private connectivity with no public internet","Replaces NSGs for PaaS services","Provides ExpressRoute connectivity to PaaS"],ans:1,exp:"Private Endpoint = most secure PaaS access. Service Endpoint = backbone routing but service still has public IP. Private Endpoint is preferred for production."},
+{d:"INFRASTRUCTURE",q:"What is the difference between a Service Endpoint and a Private Endpoint?",a:"Service Endpoint: extends VNet identity to Azure service via the Microsoft backbone. The service still has a public IP address; access is restricted to the VNet. Private Endpoint: service gets a private IP from your VNet — no public IP exposure at all. Private Endpoint is more secure.",opts:["They are identical","Service Endpoint = backbone routing to public IP; Private Endpoint = private IP from VNet","Private Endpoint uses public internet","Service Endpoint creates a private IP"],ans:1,exp:"Private Endpoint > Service Endpoint for security. Private Endpoint: no public exposure, requires Private DNS Zones. Use Private Endpoint for production PaaS."},
+{d:"INFRASTRUCTURE",q:"What is Azure Key Vault used for?",a:"Azure Key Vault securely stores secrets, encryption keys, and certificates. Key features: HSM-backed key protection in Premium tier, RBAC or Vault Access Policies for authorization, soft delete plus purge protection, and audit logging. Always integrate with Managed Identity to avoid hardcoded credentials.",opts:["Encrypted Azure Storage for general data","Secret management service with HSM backing, RBAC, soft delete, and audit logging","A network security service","App registration management service"],ans:1,exp:"Key Vault = centralized secret management. Use RBAC over Vault Access Policies (more granular). Managed Identity + Key Vault = no hardcoded credentials."},
+{d:"INFRASTRUCTURE",q:"What are Azure Virtual Machine Scale Sets (VMSS)?",a:"VMSS creates and manages a group of identical, load-balanced VMs that automatically scale in or out based on demand or schedule. Supports up to 1,000 instances. Used as node pools for AKS. Available in Uniform (identical VMs) and Flexible (mixed sizes) orchestration modes.",opts:["A way to deploy VMs in different regions","Identical auto-scaling VMs for stateless workloads; backs AKS node pools","A VM backup and recovery solution","Only used with Azure Kubernetes Service"],ans:1,exp:"VMSS = elastic compute for stateless workloads. Supports spot instances for cost savings. Flexible orchestration allows mixing VM types."},
+{d:"INFRASTRUCTURE",q:"What is Azure Kubernetes Service (AKS) and when should it be used over Container Apps?",a:"AKS is a managed Kubernetes service that handles control plane management, node scaling via VMSS, and cluster upgrades. Use for complex, orchestrated containerized microservices at scale requiring full Kubernetes control, advanced networking, or custom node configurations.",opts:["A single-container runtime service","Managed Kubernetes for complex orchestrated containerized workloads requiring full control","A serverless container service","Only for Windows containers"],ans:1,exp:"AKS = managed K8s control plane, you manage node pools. Container Apps = serverless K8s (no cluster management). Choose based on complexity requirements."},
+{d:"INFRASTRUCTURE",q:"What are User Defined Routes (UDRs) and when are they used?",a:"UDRs override Azure's default system routing to control network traffic flow. Applied to subnets via Route Tables. Primary use case: force all outbound internet traffic (0.0.0.0/0 route) through Azure Firewall or an NVA. Essential for hub-spoke architectures.",opts:["Assign public IP addresses to subnets","Override default routing to control traffic — e.g., force outbound through firewall","Configure NSG security rules","Only work with ExpressRoute connections"],ans:1,exp:"UDRs: force tunneling, hub-spoke routing, NVA insertion. UDRs take precedence over system routes and BGP routes from ExpressRoute."},
+{d:"INFRASTRUCTURE",q:"What is a Network Security Group (NSG) and how does rule priority work?",a:"An NSG contains inbound and outbound security rules that allow or deny traffic by source/destination IP, port, and protocol. Applied to subnets or individual NICs. Rules evaluated by priority (100-4096): lower number equals higher priority. NSGs are stateful.",opts:["NSG is a managed firewall with FQDN filtering","Stateful packet filter with priority-based allow/deny rules applied to subnets and NICs","NSG provides DDoS protection","NSG is only for internet-facing resources"],ans:1,exp:"NSG = Layer 4 stateful packet filter. Default rules: allow VNet inbound, allow Azure LB, deny all internet inbound. Lower priority number is evaluated first."},
+{d:"INFRASTRUCTURE",q:"What are the five pillars of the Azure Well-Architected Framework?",a:"Reliability (resilience and recovery), Security (protect assets), Cost Optimization (maximize value), Operational Excellence (operations maturity and automation), and Performance Efficiency (scale to meet demand efficiently). These five pillars guide all AZ-305 design decisions.",opts:["Three pillars: Cost, Security, Performance","Five pillars: Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency","Applies only to web applications","WAF is a network security component"],ans:1,exp:"Know all five pillars and their trade-offs. Every AZ-305 scenario question maps to one or more pillars."},
+{d:"INFRASTRUCTURE",q:"What is the Azure Shared Responsibility Model?",a:"Azure manages physical security, hardware, and network infrastructure. Customers always manage identity, data, and client/endpoint security. For IaaS, customers manage OS and apps. For PaaS, customers manage app and data. For SaaS, customers manage data and access configuration.",opts:["Azure is responsible for all security","IaaS: customer manages OS+apps; PaaS: customer manages app+data; SaaS: customer manages data+access","Microsoft manages all customer data security","Customers have no security responsibilities"],ans:1,exp:"Responsibility shifts toward Microsoft as you move IaaS to PaaS to SaaS. Identity, data, and access always remain the customer's responsibility."},
+{d:"INFRASTRUCTURE",q:"What is Azure DDoS Protection Standard and what does it add over Basic?",a:"DDoS Basic is free and provides automatic platform-level protection. DDoS Protection Standard adds tuned mitigation calibrated to your VNet resources, real-time attack metrics and alerts, DDoS Rapid Response support team access, and cost protection guarantees. Applied at the VNet level.",opts:["Standard is free; Basic costs money","Standard adds tuned mitigation, metrics, alerts, and cost protection over free Basic","Both are identical","DDoS Standard only protects VPN Gateways"],ans:1,exp:"DDoS Standard = L3/L4 volumetric attack protection tuned to your resources. Combine with WAF on App Gateway or Front Door for complete L3-L7 protection."},
+{d:"INFRASTRUCTURE",q:"What is Azure Container Apps and how does it differ from AKS?",a:"Azure Container Apps is a serverless container platform built on Kubernetes (KEDA, Dapr, Envoy) that abstracts all cluster management. It auto-scales to zero. Best for microservices and event-driven apps. AKS provides full Kubernetes control but requires managing node pools and cluster upgrades.",opts:["Container Apps is identical to AKS","Container Apps = serverless containers with scale-to-zero and no cluster management; AKS = full Kubernetes control","Container Apps only runs Windows containers","AKS cannot run containerized apps"],ans:1,exp:"Container Apps = PaaS Kubernetes. AKS = IaaS/PaaS. Choose Container Apps for simplicity; AKS for advanced requirements."},
+{d:"INFRASTRUCTURE",q:"What is Azure NAT Gateway and what problem does it solve?",a:"Azure NAT Gateway provides dedicated outbound SNAT (Source Network Address Translation) for private subnet resources without needing public IPs on each VM. Supports up to 64,512 SNAT ports per public IP, preventing port exhaustion that occurs with large VM deployments.",opts:["Same as Azure Load Balancer outbound rules","Same as Azure Firewall SNAT","Dedicated outbound SNAT preventing port exhaustion for private subnets","Same as Azure Application Gateway"],ans:2,exp:"NAT Gateway = predictable, scalable outbound SNAT. Solves port exhaustion common when many VMs share a Load Balancer's outbound rules."},
+{d:"INFRASTRUCTURE",q:"What is Azure VNet Peering and is it transitive?",a:"VNet Peering connects two Azure VNets with low-latency, high-bandwidth traffic over the Microsoft private backbone — no gateway required. Regional (same region) or Global (cross-region). Peering is NOT transitive: A peered to B and B peered to C does not mean A can reach C.",opts:["VNet Peering uses the public internet","Private backbone connectivity between VNets; NOT transitive by default","Peering requires VPN gateways","Global Peering is not generally available"],ans:1,exp:"Non-transitive is the key exam point. For transitive routing in hub-spoke, use Azure Virtual WAN or an NVA/Firewall in the hub plus UDRs."},
+{d:"APP ARCHITECTURE",q:"What is the difference between Azure Service Bus, Azure Event Hub, and Azure Event Grid?",a:"Service Bus: enterprise messaging with queues and topics, guaranteed delivery, message ordering, and sessions. Event Hub: big data streaming pipeline handling millions of events per second, Kafka-compatible, for telemetry. Event Grid: reactive pub/sub event routing connecting Azure services to handlers.",opts:["They are all identical event services","Service Bus=enterprise messages; Event Hub=streaming telemetry; Event Grid=event routing/pub-sub","Event Grid replaces both others","Service Bus is only for on-premises systems"],ans:1,exp:"Service Bus = commands/messages. Event Hub = telemetry streams. Event Grid = event notifications. Different delivery semantics and scale characteristics."},
+{d:"APP ARCHITECTURE",q:"What is the purpose of Azure API Management (APIM)?",a:"Azure API Management provides an API gateway, developer portal, and analytics platform. Key features: rate limiting, response caching, JWT and OAuth validation, IP filtering, request/response transformation, API versioning, and backend protection. Acts as a facade for backend services.",opts:["Deploys API code to Azure Functions","Gateway with rate limiting, security, caching, and developer portal for APIs","Replaces Azure Load Balancer for APIs","Only supports REST APIs"],ans:1,exp:"APIM = API gateway. Policies run at inbound, backend, and outbound phases using XML. Essential for enterprise API programs."},
+{d:"APP ARCHITECTURE",q:"What is the Strangler Fig pattern in the context of Azure application modernization?",a:"The Strangler Fig pattern gradually replaces a monolithic legacy system by incrementally routing specific features to new microservices while keeping the old system running. Use Azure API Management or Azure Front Door as a routing facade between old and new systems.",opts:["Immediately rewrite the entire system at once","Delete the legacy system then deploy the new one","Gradually replace monolith by routing features to microservices via a facade","Only migrate the database, keep all app code"],ans:2,exp:"Strangler Fig = safe incremental modernization. APIM or Front Door routes requests. New features as microservices; old system gradually decommissioned."},
+{d:"APP ARCHITECTURE",q:"Which Azure service provides fully managed workflow automation for integrating enterprise applications?",a:"Azure Logic Apps provides low-code and no-code workflow automation with over 400 connectors for enterprise systems such as Salesforce, SAP, and Office 365. Available in Consumption (serverless, pay-per-action) and Standard (single-tenant, VNet integration) tiers.",opts:["Azure Functions","Azure Automation","Azure Logic Apps","Azure Data Factory"],ans:2,exp:"Logic Apps = integration/automation workflows. Functions = custom code. Data Factory = data pipeline ETL. Logic Apps for enterprise integration without heavy coding."},
+{d:"APP ARCHITECTURE",q:"What is the Queue-based Load Leveling pattern?",a:"The Queue-based Load Leveling pattern uses a message queue (Service Bus or Storage Queue) as a buffer between producers and consumers. Consumers process messages at their own pace, preventing overload during traffic spikes and decoupling service lifetimes.",opts:["CQRS Pattern","Saga Pattern","Queue-based Load Leveling with message queue as buffer","Circuit Breaker Pattern"],ans:2,exp:"Queue = buffer + decoupling. Service Bus = enterprise (DLQ, sessions, ordering). Storage Queue = simple and cheap. Key for async durable message passing."},
+{d:"APP ARCHITECTURE",q:"What is the CQRS pattern and when should it be used?",a:"CQRS (Command Query Responsibility Segregation) separates write operations (Commands) from read operations (Queries) using different data models or databases. Read paths can be scaled independently using denormalized views, read replicas, or caching layers.",opts:["Sharding pattern","CQRS separates read and write paths for independent scaling","Event Sourcing pattern","Bulkhead pattern"],ans:1,exp:"CQRS = separate read/write paths. Often combined with Event Sourcing. Read side can be materialized views in Cosmos DB or Azure Cache for Redis."},
+{d:"APP ARCHITECTURE",q:"What is the Circuit Breaker pattern and how is it implemented in Azure?",a:"Circuit Breaker detects failures in remote calls and temporarily stops sending requests (opens the circuit) to give the failing service time to recover, preventing cascade failures. States: Closed (normal), Open (failing, reject requests), Half-Open (testing recovery). Implement with APIM retry policies or Polly library.",opts:["Permanently shuts down a service on failure","Routes traffic to CDN when services fail","Detects failures and temporarily stops requests to prevent cascades with three states: Closed, Open, Half-Open","An Azure Load Balancer feature"],ans:2,exp:"Combine Circuit Breaker with exponential backoff retry for comprehensive resilience. Azure Front Door health probes implement this at the infrastructure level."},
+{d:"APP ARCHITECTURE",q:"What is Azure Durable Functions and what patterns does it support?",a:"Durable Functions is an Azure Functions extension for writing stateful, long-running serverless workflows. Supported patterns: Function Chaining, Fan-out and Fan-in, Async HTTP APIs, Monitor, Human Interaction, and Aggregator. Uses orchestrator functions that coordinate activity functions.",opts:["A premium Azure Functions plan only","Extension enabling stateful serverless workflows with chaining, fan-out, monitor, and human interaction patterns","Completely replaces Azure Logic Apps","Only used for database change triggers"],ans:1,exp:"Durable Functions = serverless stateful workflows. Replay-based execution ensures fault tolerance. Orchestrator never does I/O directly."},
+{d:"APP ARCHITECTURE",q:"What is the Cache-Aside pattern and how is it implemented in Azure?",a:"Cache-Aside (lazy loading): application checks the cache first. On a cache miss, it loads data from the database and populates the cache with an appropriate TTL (Time-To-Live). Azure Cache for Redis provides the cache layer. TTL controls acceptable staleness.",opts:["Always use write-through cache","Cache-Aside lazy loading with TTL in Azure Cache for Redis","Never cache data that needs consistency","Write-behind caching only"],ans:1,exp:"Cache-Aside = most common caching pattern. Application manages cache explicitly. Write-Through = sync cache on write. Write-Behind = async write-back."},
+{d:"APP ARCHITECTURE",q:"What is Azure SignalR Service used for?",a:"Azure SignalR Service manages WebSocket connections for real-time bidirectional push communication. Use cases: chat applications, live dashboards, collaborative tools, and gaming. Supports WebSockets, long polling, and Server-Sent Events. Serverless SignalR integrates with Azure Functions for scale-to-zero scenarios.",opts:["Azure Service Bus messaging","Azure Event Hub streaming","Azure SignalR Service for real-time push communication to clients","Azure Logic Apps workflows"],ans:2,exp:"SignalR = real-time push to browsers and clients. Serverless mode integrates with Functions. Use for chat, dashboards, collaborative apps, live notifications."},
+{d:"APP ARCHITECTURE",q:"What is the Bulkhead pattern and how does it improve resilience?",a:"The Bulkhead pattern isolates application elements into separate resource pools so that failure in one component does not cascade to others. In Azure: separate App Service plans, AKS node pools, or thread pools per service. Named after ship compartments that prevent sinking.",opts:["A data encryption compartment pattern","Isolating resources into pools to contain failures and prevent cascades","A global load balancing strategy","Only applicable to database connection pools"],ans:1,exp:"Bulkhead = failure isolation. Prevents noisy neighbor and cascade failures. Combine with Circuit Breaker for comprehensive resilience strategy."},
+{d:"APP ARCHITECTURE",q:"What retry strategy should be used for transient failures in cloud services?",a:"Use Retry with Exponential Backoff and Jitter: retry failed operations with exponentially increasing delays plus random jitter to prevent thundering herd. Azure SDKs include built-in retry policies. Retry on 429 (throttle) and 503 (unavailable). Do not retry on 404 (not found) or 401 (unauthorized).",opts:["Retry immediately without any delay","Retry with a fixed constant delay","Exponential backoff with jitter; combine with circuit breaker","Only retry HTTP 500 errors"],ans:2,exp:"Exponential backoff + jitter = standard cloud resilience. Azure SDK default: 3 attempts with exponential delays. Combine with circuit breaker to stop retrying a truly down service."},
+{d:"APP ARCHITECTURE",q:"What is Azure Event Grid used for in event-driven architectures?",a:"Azure Event Grid provides reactive pub/sub event routing. It routes events from Azure services (Blob Storage, Resource Groups, IoT Hub, custom topics) to handlers (Azure Functions, Logic Apps, Webhooks). Near real-time delivery, serverless, pay per event. Not for high-volume telemetry streaming.",opts:["Large-volume telemetry data streaming","Enterprise message queuing with guaranteed delivery","Reactive pub/sub event routing connecting Azure services to handlers","Scheduled job execution"],ans:2,exp:"Event Grid = lightweight event routing for reactive architectures. Use Event Hub for streaming telemetry. Use Service Bus for guaranteed message delivery."},
+{d:"APP ARCHITECTURE",q:"What is Azure Static Web Apps and what is it best suited for?",a:"Azure Static Web Apps automatically builds and deploys static web content from GitHub or Azure DevOps to a globally distributed CDN. It includes integrated Azure Functions for serverless API backend, built-in authentication, and custom routing rules. Best for JAMstack applications.",opts:["Dynamic server-side rendered applications only","Hosts static content on global CDN with integrated serverless API backend and CI/CD","Replaces Azure App Service entirely","Cannot be integrated with backend APIs"],ans:1,exp:"Static Web Apps = JAMstack hosting. Free tier for hobby projects. Standard tier for production. Built-in auth with GitHub, Twitter, AAD. Global CDN delivery."},
+{d:"APP ARCHITECTURE",q:"What is Azure Event Hubs Capture and why is it useful?",a:"Event Hubs Capture automatically saves streaming event data to Azure Blob Storage or ADLS Gen2 in Avro format without requiring custom code. This enables the Lambda architecture pattern where the same events flow to both real-time processors and the data lake simultaneously.",opts:["Archives only processed results after streaming","Auto-saves raw streaming events to Blob or ADLS for data lake ingestion without custom code","Only available in Event Hubs Premium tier","Stores captured data in Cosmos DB"],ans:1,exp:"Capture = stream and batch dual path. Critical for Lambda and Kappa architectures. Set time window and size window for capture files."},
+{d:"APP ARCHITECTURE",q:"What is the Health Endpoint Monitoring pattern and how is it implemented in Azure?",a:"Implement health check endpoints in applications, typically at a /health path, that return the service status. Azure App Service Health Check removes unhealthy instances from load balancer rotation. Azure Application Gateway and Front Door use health probes to route traffic only to healthy backends.",opts:["Health monitoring is only for virtual machines","Implement /health endpoints; integrate with App Service Health Check, App Gateway probes, or Front Door probes","Azure Monitor handles this automatically without endpoints","Health endpoints are optional for production workloads"],ans:1,exp:"Health check = critical for load balancer routing. Return dependency status for deep health checks. Standard: /health returns 200 OK when healthy."},
+{d:"APP ARCHITECTURE",q:"What is Azure Application Insights and what telemetry does it capture?",a:"Application Insights is an APM (Application Performance Monitoring) service within Azure Monitor. It captures request rates, response times, failure rates, exceptions, dependency calls, page views, custom metrics, and distributed traces. Supports .NET, Java, Node.js, and Python. Includes Smart Detection for automatic anomaly detection.",opts:["Only monitors Azure infrastructure resources","APM service capturing requests, dependencies, exceptions, traces, and metrics for application performance","Replaces Log Analytics entirely","Only available for .NET applications"],ans:1,exp:"App Insights = application-level telemetry. Application Map = distributed component visualization. Live Metrics = real-time streaming. Essential for AZ-305 observability designs."}
+];
+
+var GUIDE=[
+{title:"DOMAIN 1: IDENTITY, GOVERNANCE & MONITORING",pct:"~25% of Exam",items:[
+{k:"Azure AD (Entra ID):",t:"Cloud identity: SSO, MFA, OAuth2, OIDC, SAML. Tenant = your organization's dedicated instance."},
+{k:"B2B vs B2C:",t:"B2B = partner/guest access with existing identities. B2C = customer identity management. Do not confuse."},
+{k:"Conditional Access:",t:"If-then policy engine using signals (location, device, risk) to grant, block, or require MFA. P1 required."},
+{k:"PIM:",t:"JIT privileged access. Approval workflows, time-bound activation, access reviews. P2 required."},
+{k:"RBAC Scopes:",t:"MG > Subscription > Resource Group > Resource. Assign at lowest scope needed. Permissions inherit downward."},
+{k:"Built-in Roles:",t:"Owner = full + role assignment. Contributor = full resources, no RBAC. Reader = view only."},
+{k:"Azure Policy:",t:"Enforce resource properties. Effects: Deny, Audit, DeployIfNotExists, AuditIfNotExists, Append, Modify."},
+{k:"Management Groups:",t:"Hierarchy above subscriptions. Apply policy and RBAC centrally. Root MG covers all subscriptions."},
+{k:"Azure Blueprints:",t:"Package ARM + Policy + RBAC + RGs into versioned assignable packages. Lock modes: None, Don't Delete, Read Only."},
+{k:"Managed Identity:",t:"Auto-managed AD identity for services. No secrets in code. System-assigned or User-assigned."},
+{k:"Defender for Cloud:",t:"CSPM (Secure Score + recommendations) + CWP (threat detection for VMs, containers, SQL)."},
+{k:"Microsoft Sentinel:",t:"Cloud-native SIEM + SOAR. KQL analytics rules, Logic Apps playbooks, multi-source log ingestion."},
+{k:"Activity Log:",t:"Control-plane audit trail (who, what, when). 90-day retention. Export to Log Analytics for longer."},
+{k:"Azure AD Connect:",t:"Hybrid identity: sync on-prem AD to Azure AD. PHS (most resilient), PTA (passwords on-prem), ADFS."},
+{k:"Identity Protection:",t:"Risk-based signals (leaked creds, impossible travel). Auto-respond via Conditional Access. P2 required."},
+{k:"Zero Trust:",t:"Verify Explicitly + Use Least Privilege + Assume Breach. Identity is the new security perimeter."}
+]},
+{title:"DOMAIN 2: DATA STORAGE SOLUTIONS",pct:"~20-25% of Exam",items:[
+{k:"Blob Tiers:",t:"Hot (frequent) > Cool (30d min) > Cold (90d min) > Archive (must rehydrate, hours latency)."},
+{k:"Storage Redundancy:",t:"LRS (1DC) > ZRS (3AZs) > GRS (paired region) > GZRS (ZRS + paired). All = 11 nines durability."},
+{k:"Azure Files:",t:"Managed SMB and NFS shares. Mount on Windows/Linux/macOS. File Sync = on-prem caching layer."},
+{k:"Cosmos DB:",t:"Globally distributed NoSQL. 5 APIs (SQL/Mongo/Cassandra/Gremlin/Table). 99.999% SLA multi-write."},
+{k:"Cosmos Consistency:",t:"Strong > Bounded Staleness > Session (default) > Consistent Prefix > Eventual."},
+{k:"Cosmos DB RUs:",t:"1 RU = 1KB point read. Provision RU/s for throughput. Monitor 429 errors. Autoscale = 10-100% of max."},
+{k:"SQL Managed Instance:",t:"Near 100% SQL Server compat. SQL Agent, linked servers, CLR, cross-DB queries. Best lift-and-shift PaaS."},
+{k:"SQL Service Tiers:",t:"General Purpose (5min failover) | Business Critical (3 replicas, fast failover) | Hyperscale (up to 100TB)."},
+{k:"Auto-Failover Groups:",t:"Listener endpoint unchanged on failover. Automatic failover. Can group multiple databases."},
+{k:"ADLS Gen2:",t:"Blob + hierarchical namespace. For Hadoop, Spark, Synapse, and Databricks analytics workloads."},
+{k:"Azure Cache for Redis:",t:"In-memory key-value, sub-ms latency. Cache-aside, session, pub/sub, and leaderboard patterns."},
+{k:"Azure Synapse Analytics:",t:"Unified: Dedicated SQL Pool (DW) + Serverless SQL + Spark Pool + Data Pipelines."},
+{k:"Azure Data Factory:",t:"ETL/ELT pipelines. 90+ connectors. Integration Runtime = compute. Self-hosted IR = on-prem data."},
+{k:"Lifecycle Policies:",t:"Auto-tier or delete blobs by age: Hot to Cool (30d) to Archive (90d) to Delete (365d). Cost optimization."},
+{k:"WORM / Immutable Storage:",t:"Write-once storage. Time-based retention or legal hold. Required for SEC 17a-4, FINRA, CFTC."},
+{k:"Soft Delete:",t:"Blob: 1-365 days. SQL Backup: 14 extra days. Protects against accidental or malicious deletion."},
+{k:"Hyperscale:",t:"Up to 100TB. Snapshot backups, fast restores in minutes, read scale-out replicas."},
+{k:"Azure Purview:",t:"Data governance: catalog, data map scanning, classification, lineage tracking, compliance management."}
+]},
+{title:"DOMAIN 3: BUSINESS CONTINUITY",pct:"~15-20% of Exam",items:[
+{k:"RTO vs RPO:",t:"RTO = downtime tolerance (time to restore service). RPO = data loss tolerance (age of recovered data)."},
+{k:"Azure Site Recovery:",t:"VM replication + orchestrated failover. Azure-to-Azure: RPO as low as 30 seconds."},
+{k:"Azure Backup:",t:"Recovery Services Vault. Backup Center = centralized management. Soft Delete = 14-day protection window."},
+{k:"Availability Zones:",t:"Separate DCs in region with distinct power and cooling. 99.99% SLA for multi-AZ VMs. Under 2ms latency."},
+{k:"Availability Sets:",t:"Fault and update domains within one DC. 99.95% SLA. No protection from datacenter failure."},
+{k:"Paired Regions:",t:"Azure won't update both simultaneously. Recovery priority. GRS and ASR replicate to the pair."},
+{k:"Traffic Manager:",t:"DNS-based global routing. Methods: Priority, Weighted, Performance, Geographic, Multivalue, Subnet."},
+{k:"Azure Front Door:",t:"HTTP/S global load balancer. WAF + SSL offload + URL routing + caching + health probes + failover."},
+{k:"Auto-Failover Groups:",t:"Stable listener endpoint survives failover. Automatic failover. Group multiple SQL databases."},
+{k:"Cross-Region Restore:",t:"Restore VM backups to paired region anytime. Requires GRS vault. Enables DR testing."},
+{k:"Resource Locks:",t:"CanNotDelete (allow modify, block delete) | ReadOnly (block all changes). Overrides RBAC entirely."},
+{k:"SQL Auto-backup:",t:"Weekly full + 12-24hr differential + 5-10min log. PITR (1-35 days). LTR up to 10 years."},
+{k:"Chaos Studio:",t:"Inject faults (network, VM kill, CPU pressure) to validate resilience and DR plans before real incidents."},
+{k:"Cosmos DB DR:",t:"Multi-region writes = 99.999% SLA. Automatic failover with configurable priorities."}
+]},
+{title:"DOMAIN 4: INFRASTRUCTURE SOLUTIONS",pct:"~25-30% of Exam",items:[
+{k:"Hub-Spoke Topology:",t:"Hub = shared services (firewall, VPN, Bastion). Spokes = workloads via VNet Peering. UDRs route to hub."},
+{k:"VNet Peering:",t:"Private backbone connectivity. NOT transitive by default. Regional or Global peering. No gateway required."},
+{k:"Azure Firewall:",t:"Managed L3-L7 firewall. FQDN filtering, network/app rules, DNAT, threat intel. Force via UDRs."},
+{k:"NSG:",t:"Layer 4 stateful packet filter. Priority 100-4096 (lower = evaluated first). Subnet or NIC scope."},
+{k:"Private Endpoint:",t:"Private IP from VNet to PaaS service. No public exposure. Requires Private DNS Zone for resolution."},
+{k:"Service Endpoint:",t:"Backbone routing to service still using public IP. Less secure than Private Endpoint."},
+{k:"Azure Bastion:",t:"Secure RDP/SSH over HTTPS from portal. No public IP needed on VMs. Deploy in AzureBastionSubnet."},
+{k:"ExpressRoute:",t:"Private dedicated circuit via partner. Up to 100Gbps. SLA-backed. For compliance or high bandwidth."},
+{k:"VPN Gateway:",t:"Encrypted tunnel over internet. S2S, P2S, VNet-to-VNet. Max ~10Gbps aggregate. Cheaper than ER."},
+{k:"ALB vs App Gateway:",t:"ALB = Layer 4 TCP/UDP. App Gateway = Layer 7 HTTP/S with WAF, URL routing, cookie affinity, autoscale."},
+{k:"Azure Virtual WAN:",t:"Managed hub-spoke service. Global transit routing. S2S VPN + ExpressRoute + P2S in managed hubs."},
+{k:"AKS:",t:"Managed Kubernetes control plane. Node pools via VMSS. Integrates with ACR, AAD, Monitor, and Key Vault."},
+{k:"Container Apps:",t:"Serverless Kubernetes using KEDA, Dapr, and Envoy. Scale to zero. No cluster management required."},
+{k:"Azure Functions:",t:"Serverless event-driven code. Consumption (scale-to-zero), Premium (warm instances), Dedicated plans."},
+{k:"VMSS:",t:"Identical auto-scaling VMs. Uniform or Flexible orchestration. Backs AKS node pools. Up to 1000 instances."},
+{k:"Azure Key Vault:",t:"Secrets, keys, certificates. Soft delete + purge protection. HSM Premium tier. RBAC preferred."},
+{k:"NAT Gateway:",t:"Dedicated outbound SNAT. 64,512 ports per public IP. Prevents SNAT port exhaustion. Zone-resilient."},
+{k:"DDoS Protection:",t:"Basic = free automatic. Standard = tuned + metrics + alerts + rapid response + cost protection guarantees."},
+{k:"Policy Effects:",t:"Deny > Audit > DeployIfNotExists > AuditIfNotExists > Append > Modify. Deny prevents creation."},
+{k:"WAF:",t:"OWASP CRS 3.2 on App Gateway or Front Door. Detection mode (log only) or Prevention mode (block)."},
+{k:"Well-Architected Framework:",t:"Five pillars: Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency."},
+{k:"Shared Responsibility:",t:"IaaS: customer = OS+apps. PaaS: customer = app+data. SaaS: customer = data+access. Identity always customer."}
+]},
+{title:"DOMAIN 5: APPLICATION ARCHITECTURE",pct:"~15-20% of Exam",items:[
+{k:"Service Bus vs Event Hub vs Event Grid:",t:"Service Bus = commands. Event Hub = telemetry streams (Kafka). Event Grid = event notifications/routing."},
+{k:"APIM:",t:"Gateway + developer portal + analytics. Policies: rate-limit, JWT, cache, transform. XML policy pipeline."},
+{k:"Logic Apps:",t:"Low-code workflows. 400+ connectors. Consumption (serverless) vs Standard (VNet, single-tenant)."},
+{k:"SignalR Service:",t:"Managed WebSockets for real-time push. Chat, dashboards, gaming, collaboration apps."},
+{k:"Durable Functions:",t:"Stateful serverless workflows. Patterns: Chaining, Fan-out/in, Async HTTP, Monitor, Human Interaction."},
+{k:"Event Hubs Capture:",t:"Auto-save streams to Blob/ADLS in Avro format. Lambda architecture: real-time + batch dual path."},
+{k:"Strangler Fig:",t:"Gradually replace monolith by routing features to microservices via APIM or Front Door facade."},
+{k:"CQRS:",t:"Separate read (Query) and write (Command) paths. Scale reads independently using denormalized models."},
+{k:"Saga Pattern:",t:"Distributed transactions via compensating actions. Orchestration (Durable Functions) or Choreography (events)."},
+{k:"Circuit Breaker:",t:"Detect failure, open circuit, prevent cascades. States: Closed, Open, Half-Open."},
+{k:"Queue-based Load Leveling:",t:"Queue as buffer between producer and consumer. Prevents overload, decouples service lifetimes."},
+{k:"Retry + Exponential Backoff:",t:"Increasing delay plus jitter. Azure SDK built-in. Retry on 429 and 503. Not on 404 or 401."},
+{k:"Cache-Aside:",t:"Check cache, miss = load from DB and populate with TTL. Azure Cache for Redis. Most common pattern."},
+{k:"Bulkhead:",t:"Isolate into resource pools. Failure in one pool cannot cascade. Separate thread pools and connections."},
+{k:"Ambassador/Sidecar:",t:"Proxy for cross-cutting concerns (retry, circuit break, logging). Dapr on Container Apps. Istio on AKS."},
+{k:"Static Web Apps:",t:"JAMstack hosting: static CDN + Functions API + CI/CD from GitHub or Azure DevOps."},
+{k:"ACR:",t:"Private Docker registry. Geo-replication in Premium tier. Attach to AKS via Managed Identity, no secrets."},
+{k:"Application Insights:",t:"APM: requests, dependencies, exceptions, distributed traces, metrics. Smart Detection. Application Map."},
+{k:"Azure Monitor:",t:"Unified platform: Metrics + Logs (Log Analytics/KQL) + Alerts + App Insights + Workbooks."},
+{k:"Health Endpoint:",t:"/health endpoint returns status. App Service Health Check removes unhealthy instances from rotation."}
+]}
+];
+
+// STATE
+var mode="flash",domain="ALL",deck=[],idx=0,mastered={},reviewOnly=false;
+var qCorrect=0,qWrong=0,qTotal=0,qAnswered=false,qQueue=[];
+var notifTimer=null,guideBuilt=false;
+
+function init(){
+  try{
+    buildTabs();
+    deck=Q.slice();
+    renderCard();
+  }catch(e){console.error(e);}
+}
+
+function buildTabs(){
+  var el=document.getElementById("dtabs");
+  var doms=["ALL"];
+  for(var i=0;i<Q.length;i++){if(doms.indexOf(Q[i].d)===-1)doms.push(Q[i].d);}
+  el.innerHTML="";
+  for(var j=0;j<doms.length;j++){
+    (function(d){
+      var b=document.createElement("button");
+      b.className="dtab"+(d==="ALL"?" active":"");
+      b.textContent=d;
+      b.onclick=function(){filterDomain(d);};
+      el.appendChild(b);
+    })(doms[j]);
+  }
+}
+
+function setMode(m){
+  try{
+    mode=m;
+    document.getElementById("pFlash").style.display=m==="flash"?"block":"none";
+    document.getElementById("pQuiz").style.display=m==="quiz"?"block":"none";
+    document.getElementById("pGuide").style.display=m==="guide"?"block":"none";
+    document.getElementById("dtabs").style.display=m==="guide"?"none":"flex";
+    var btns=document.querySelectorAll(".mbtn");
+    for(var i=0;i<btns.length;i++)btns[i].classList.remove("active");
+    var map={flash:"mFlash",quiz:"mQuiz",guide:"mGuide"};
+    document.getElementById(map[m]).classList.add("active");
+    if(m==="quiz")startQuiz();
+    if(m==="guide"&&!guideBuilt){buildGuide();guideBuilt=true;}
+  }catch(e){console.error(e);}
+}
+
+function filterDomain(d){
+  domain=d;
+  var tabs=document.querySelectorAll(".dtab");
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.toggle("active",tabs[i].textContent===d);
+  applyFilter();
+}
+
+function applyFilter(){
+  var base=domain==="ALL"?Q.slice():Q.filter(function(q){return q.d===domain;});
+  if(reviewOnly)base=base.filter(function(q){return !mastered[Q.indexOf(q)];});
+  deck=base;idx=0;
+  var c=document.getElementById("mainCard");
+  if(c)c.classList.remove("flip");
+  renderCard();
+}
+
+function flipCard(){
+  var c=document.getElementById("mainCard");
+  if(c)c.classList.toggle("flip");
+}
+
+function renderCard(){
+  if(!deck.length){
+    document.getElementById("fQ").textContent="No cards match this filter.";
+    document.getElementById("fA").innerHTML="Change domain or reset filter.";
+    document.getElementById("fTagF").textContent="EMPTY";
+    document.getElementById("fTagB").textContent="EMPTY";
+    document.getElementById("progFill").style.width="0%";
+    document.getElementById("cardCtr").textContent="Card 0 of 0";
+    return;
+  }
+  var q=deck[idx];
+  document.getElementById("fQ").textContent=q.q;
+  document.getElementById("fA").innerHTML=q.a;
+  document.getElementById("fTagF").textContent=q.d;
+  document.getElementById("fTagB").textContent=q.d;
+  var pct=((idx+1)/deck.length)*100;
+  document.getElementById("progFill").style.width=pct+"%";
+  document.getElementById("cardCtr").textContent="Card "+(idx+1)+" of "+deck.length;
+  var mc=Object.keys(mastered).filter(function(k){return mastered[k];}).length;
+  document.getElementById("mastLbl").textContent="Mastered: "+mc;
+  document.getElementById("sMastered").textContent=mc;
+  var c=document.getElementById("mainCard");
+  if(c)c.classList.remove("flip");
+}
+
+function nextCard(){idx=(idx+1)%deck.length;renderCard();}
+function prevCard(){idx=(idx-1+deck.length)%deck.length;renderCard();}
+
+function markMastered(){
+  mastered[Q.indexOf(deck[idx])]=true;
+  showNotif("MARKED AS MASTERED");
+  renderCard();
+  if(deck.length>1)nextCard();
+}
+
+function markReview(){
+  mastered[Q.indexOf(deck[idx])]=false;
+  showNotif("FLAGGED FOR REVIEW");
+}
+
+function shuffleCards(){
+  for(var i=deck.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=deck[i];deck[i]=deck[j];deck[j]=t;
+  }
+  idx=0;renderCard();showNotif("CARDS SHUFFLED");
+}
+
+function showReviewOnly(){reviewOnly=true;applyFilter();showNotif("SHOWING UNMASTERED ONLY");}
+function showAll(){reviewOnly=false;applyFilter();showNotif("SHOWING ALL CARDS");}
+
+// QUIZ
+function startQuiz(){
+  qCorrect=0;qWrong=0;qTotal=0;qAnswered=false;
+  var pool=domain==="ALL"?Q.slice():Q.filter(function(q){return q.d===domain;});
+  pool=pool.filter(function(q){return q.opts;});
+  qQueue=pool.slice().sort(function(){return Math.random()-0.5;});
+  updateScore();
+  document.getElementById("qArea").innerHTML="";
+  document.getElementById("nextQBtn").style.display="none";
+  nextQuestion();
+}
+
+function nextQuestion(){
+  if(!qQueue.length){
+    var pct=qTotal>0?Math.round(qCorrect/qTotal*100):0;
+    var pass=pct>=70;
+    document.getElementById("qArea").innerHTML=
+      '<div style="text-align:center;padding:40px;font-size:clamp(18px,4vw,26px);font-weight:800;color:'+(pass?'var(--gold)':'var(--red)')+'">'+
+      'QUIZ COMPLETE!<br>'+
+      '<span style="font-size:clamp(13px,2.5vw,17px);color:var(--dim)">Score: '+qCorrect+'/'+qTotal+' ('+pct+'%)</span><br><br>'+
+      '<span style="font-size:14px;color:'+(pass?'var(--green)':'var(--red)')+'">'+
+      (pass?'PASSING SCORE — Great work!':'BELOW 70% — Keep studying!')+
+      '</span></div>';
+    document.getElementById("nextQBtn").style.display="none";
+    document.getElementById("sScore").textContent=pct+"%";
+    return;
+  }
+  var q=qQueue.shift();
+  qTotal++;qAnswered=false;
+  document.getElementById("nextQBtn").style.display="none";
+  var L=["A","B","C","D"];
+  var opts="";
+  for(var i=0;i<q.opts.length;i++){
+    opts+='<button class="qopt" id="qo'+i+'" data-i="'+i+'" data-ans="'+q.ans+'" data-exp="'+encodeURIComponent(q.exp||'')+'">'+
+      '<span class="olt">'+L[i]+'.</span>'+q.opts[i]+'</button>';
+  }
+  document.getElementById("qArea").innerHTML=
+    '<div class="qcard">'+
+    '<div class="qdomain">'+q.d+'</div>'+
+    '<div class="qtext">Q'+qTotal+'. '+q.q+'</div>'+
+    '<div class="qopts">'+opts+'</div>'+
+    '<div class="qexp" id="qexp"><strong>Explanation:</strong> '+(q.exp||'See flashcard for full answer.')+'</div>'+
+    '</div>';
+  var btns=document.querySelectorAll(".qopt");
+  for(var j=0;j<btns.length;j++){
+    btns[j].addEventListener("click",handleAnswer);
+  }
+}
+
+function handleAnswer(e){
+  if(qAnswered)return;
+  qAnswered=true;
+  var btn=e.currentTarget;
+  var chosen=parseInt(btn.getAttribute("data-i"));
+  var correct=parseInt(btn.getAttribute("data-ans"));
+  var allBtns=document.querySelectorAll(".qopt");
+  for(var i=0;i<allBtns.length;i++){
+    allBtns[i].disabled=true;
+    if(i===correct)allBtns[i].classList.add("ok");
+    else if(i===chosen)allBtns[i].classList.add("no");
+  }
+  if(chosen===correct){qCorrect++;showNotif("CORRECT!");}
+  else{qWrong++;showNotif("INCORRECT — See explanation below");}
+  var exp=document.getElementById("qexp");
+  if(exp)exp.style.display="block";
+  document.getElementById("nextQBtn").style.display="inline-block";
+  updateScore();
+}
+
+function updateScore(){
+  var tot=qCorrect+qWrong;
+  document.getElementById("qScoreNum").textContent=qCorrect+"/"+qTotal;
+  document.getElementById("sScore").textContent=tot>0?Math.round(qCorrect/tot*100)+"%":"—";
+  document.getElementById("nC").textContent=qCorrect;
+  document.getElementById("nW").textContent=qWrong;
+  if(tot>0){
+    document.getElementById("barC").style.width=(qCorrect/tot*100)+"%";
+    document.getElementById("barW").style.width=(qWrong/tot*100)+"%";
+  }
+}
+
+// STUDY GUIDE
+function buildGuide(){
+  var c=document.getElementById("guideContainer");
+  c.innerHTML="";
+  for(var s=0;s<GUIDE.length;s++){
+    var sec=GUIDE[s];
+    var outer=document.createElement("div");
+    outer.className="gsec";
+    var hdr=document.createElement("div");
+    hdr.className="ghdr";
+    hdr.innerHTML='<span>'+sec.title+'</span><span class="gpct">'+sec.pct+'</span><span class="gchev">&#9660;</span>';
+    var body=document.createElement("div");
+    body.className="gbody";
+    var html="";
+    for(var i=0;i<sec.items.length;i++){
+      html+='<div class="gitem"><span class="gdot">&#9670;</span><span><span class="gkey">'+sec.items[i].k+'</span>'+sec.items[i].t+'</span></div>';
+    }
+    body.innerHTML=html;
+    (function(h,b){
+      h.addEventListener("click",function(){
+        h.classList.toggle("open");
+        b.classList.toggle("open");
+      });
+    })(hdr,body);
+    outer.appendChild(hdr);
+    outer.appendChild(body);
+    c.appendChild(outer);
+  }
+}
+
+function showNotif(msg){
+  var el=document.getElementById("notif");
+  el.textContent=msg;
+  el.classList.remove("hide");
+  clearTimeout(notifTimer);
+  notifTimer=setTimeout(function(){el.classList.add("hide");},1800);
+}
+
+document.addEventListener("keydown",function(e){
+  if(mode!=="flash")return;
+  if(e.key===" "||e.key==="ArrowUp"||e.key==="ArrowDown"){e.preventDefault();flipCard();}
+  if(e.key==="ArrowRight")nextCard();
+  if(e.key==="ArrowLeft")prevCard();
+  if(e.key==="m"||e.key==="M")markMastered();
+});
+
+document.addEventListener("DOMContentLoaded",function(){init();});
+</script>
+</body>
+</html>
